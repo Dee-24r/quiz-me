@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --main: #9395D3;
+  --secondary: #B3B7EE;
+  --light: #A2A3BB;
+  --dark: #000807;
+
+  --heading-size: 4vh;
+  --subheading-size: 3.25vh;
+  --body-size: 2.5vh;
+  
+  --heading-font: "Alfa Slab One", serif;
+  --body-font: "Roboto", sans-serif;
+}
+
+/* general */
+
+body{
+  margin: 0;
+  background: var(--light);
+  color: var(--dark);
+  font-family: var(--body-font);
+  font-size: var(--body-size);
+  line-height: 1.6;
+}
+
+h1{
+  color: var(--main);
+  font-family: var(--heading-font);
+  font-size: var(--heading-size);
+}
+
+h2{
+  color: var(--main);
+  font-family: var(--heading-font);
+  font-size: var(--subheading-size);
+}
+
+button{
+  background: var(--main);
+  color: var(--light);
+  border: 2px solid var(--dark);
+  border-radius: 10px;
+}
+
+section {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 8vh 6vw;
+}
+
+
+/* question display */
+
+.questionCard-div{
+  display: flex;
+  flex-direction: column;
+}
+
+.question-div{
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3vh 2vw;
+}
+
+img{
+  width: 40px;
+  height: 40px;
+}
+
+.question{
+  flex:3;
+}
+
+.side{
+  flex: 1;
+}
