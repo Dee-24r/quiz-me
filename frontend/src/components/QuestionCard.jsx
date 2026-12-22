@@ -1,15 +1,23 @@
+import placeholderImg from '../assets/placeholder.jfif'
+
 export default function QuestionCard( {question, choices, question_number} ){
     return(
         
-        <section className="questionCard-div">
-            <div className="question-div">
-                <h2 className="question">{question}</h2>
-                <h1 className="side">{question_number}</h1>
+        <section className="question-card">
+
+            <div className="question-content">
+
+                <h2 className="question-text">{question}</h2>
+                <img src= {placeholderImg} alt="placeholder" className="question-img" />
+
             </div>
 
-            <div className="choices-div">
+            <div className="choices">
+                
                 {choices.map((choice, index) => (<button key={index}>{choice}</button>))}
+
             </div>
+
         </section>
     );
 }

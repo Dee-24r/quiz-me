@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test</title>
+</head>
+<body>
+    <h1>what's up</h1>
+    <input type="text" id="input">
+
+    <button onclick="searchInput()" id="searchBtn">Search</button>
+
+    <script>
+        searchBtn = document.getElementById('searchBtn');
+        let note;
+        
+        function searchInput(){
+            const inputE = document.getElementById('input');
+            console.log(inputE.value);
+            note = inputE.value;
+            inputE.value = "hi"
+        }
+
+        // searchBtn.innerHTML
+        // searchBtn.append
+        // searchBtn.innerText
+        // searchBtn.style
+    
+    </script>
+
+    <!-- how does it work w input tags again? -->
+</body>
+</html>
