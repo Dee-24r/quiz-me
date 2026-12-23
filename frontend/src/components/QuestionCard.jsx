@@ -1,4 +1,4 @@
-import placeholderImg from '../assets/placeholder.jfif'
+import placeholderImg from '../assets/images/placeholder.jfif'
 
 export default function QuestionCard( {question, choices, question_number} ){
     return(
