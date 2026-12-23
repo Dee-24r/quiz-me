@@ -14,7 +14,7 @@ export default function QuestionCard( {question, choices, question_number} ){
 
             <div className="choices">
                 
-                {choices.map((choice, index) => (<button key={index}>{choice}</button>))}
+                {choices.map((choice, index) => (<button className='reg-buttons' key={index}>{choice}</button>))}
 
             </div>
 

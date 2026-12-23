@@ -1,24 +1,21 @@
-import { useState } from 'react'
-import QuestionCard from './components/QuestionCard';
+import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import Home from './components/Home';
+import Home from './pages/Home';
+import Practice from './pages/Practice';
 
 export default function App(){
+  const [activePage, setActivePage] = useState("Home")
+
   return (
     <>
-      <Navbar/>
+      <Navbar setActivePage={setActivePage}/>
 
-      <Home/>
+      {activePage === "Home" && <Home setActivePage={setActivePage}/>}
 
-    {/* 
-      <QuestionCard question = "Which of these countries is located the FURTHEST away from the South China Sea?"
-      choices = {["Bangladesh", "Malaysia", "Vietnam", "Philippines"]}
-      question_number = {1}
-      /> */}
+      {activePage === "Practice" && <Practice setActivePage={setActivePage} /> }
 
-    
-    <Footer/>
+      <Footer/>
 
     </>
   );

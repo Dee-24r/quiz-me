@@ -21,6 +21,10 @@
   --body-font: "Roboto", sans-serif;
 }
 
+
+
+
+
 /* general */
 
 * {
@@ -60,29 +64,14 @@ a{
 
 }
 
-.choices button{
-  background: var(--secondary);
-  color: var(--dark);
-  border: 2px solid var(--dark);
-  border-radius: 10px;
-  cursor: pointer;
-  padding: 1.25rem;
-}
-
-
-.choices button:hover{
-  background-color: var(--main);
-}
-
 section {
   max-width: 100%;
   margin: 0 auto;
   padding: 8vh 6vw;
+  /* animation: fade-up 0.8s ease-out backwards; */
 }
 
-
-
-button{
+.reg-buttons{
   background-color: var(--secondary);
   font-family: var(--body-font);
   font-size: var(--body-size);
@@ -92,6 +81,18 @@ button{
   border: 0.1rem solid var(--dark);
   box-shadow: 0.1rem 0.1rem 0 var(--dark);
 }
+
+.reg-buttons:hover{
+  background-color: var(--main);
+  transform: rotate(-2deg) scale(1.03);
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+
+
+
+
 
 /* --------------------- Navbar -------------------- */
 
@@ -108,56 +109,41 @@ nav{
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
   gap: 2rem;
 }
 
 .navbar-list li{
   line-height: 0.7rem;
   font-family: var(--heading-font);
-  color: var(--main);
+  color: var(--secondary);
   font-size: var(--body-size);
   font-weight: bold;
 }
 
-/*------------------------------------- question display -----------------------------*/
-
-.question-card{
-  display: flex;
-  flex-direction: column;
+.quiz-button{
+  width: 5.6rem;
+  height: 1.9rem;
+  border-radius: 0.4rem;
 }
 
-.question-content{
-  min-width: 90vw;
-  max-width: 90vw;
-  margin: 0 auto;
-  padding: 6% 3vw 8%;
-  display: flex;
-  flex-direction: row;
+.nav-buttons{
+  border: 0;
+  background: none;
+  font-size: var(--body-size); 
+  font-family: var(--body-font);
+  color: var(--dark);
+  font-weight: bold;
+  color: var(--secondary);
 }
 
-.question-img {
-  width: 200px;
-  height: auto;
+.nav-buttons:hover{
+  color: var(--main);
+  transform: scale(1.2);
+  transition: transform 0.2s;
+  cursor: pointer;
 }
 
-.question-text, question-img{
-  /* flex: 1, 1; */
-  justify-content: center;
-  align-content: center;
-}
-
-.question-text{
-  overflow-wrap: break-word;
-  padding: 1.5rem;
-  /* align-items: ; */
-}
-
-.choices{
-  width: 90%;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
 
 
 
@@ -190,14 +176,75 @@ nav{
 }
 
 
+
+
+
+
+
+/*------------------------------------- question display -----------------------------*/
+
+.question-card{
+  display: flex;
+  flex-direction: column;
+}
+
+.question-content{
+  min-width: 90vw;
+  max-width: 90vw;
+  margin: 0 auto;
+  padding: 6% 1vw 8%;
+  display: flex;
+  flex-direction: row;
+  gap: 3rem;
+}
+
+.question-img {
+  display: flex;
+  justify-content: end;
+  width: 200px;
+  height: auto;
+}
+
+.question-text, question-img{
+  justify-content: center;
+  align-content: center;
+}
+
+.question-text{
+  overflow-wrap: break-word;
+  /* padding: 1.5rem; */
+  max-width: 60%;
+}
+
+.choices{
+  width: 90%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.choices button{
+  padding: 1.15rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* --------------------- Footer ------------------------------------*/
 
 .footer{
   font: var(--heading-font);
   font-size: var(--body-size);
   color: var(--main);
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
+  text-align: center;
 }
 
