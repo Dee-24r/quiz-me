@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Practice from './pages/Practice';
+import Result from './pages/Result';
 
 export default function App(){
   const [activePage, setActivePage] = useState("Home")

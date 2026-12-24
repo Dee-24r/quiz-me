@@ -192,7 +192,7 @@ nav{
   min-width: 90vw;
   max-width: 90vw;
   margin: 0 auto;
-  padding: 6% 1vw 8%;
+  padding: 1rem 1vw 3rem;
   display: flex;
   flex-direction: row;
   gap: 3rem;
@@ -228,11 +228,27 @@ nav{
 }
 
 
+/* -------------------------------- Single Question Results ------------------------------------ */
 
+.result-correct{
+  color: green;
+}
 
+.result-wrong{
+  color: rgb(233, 37, 37);
+}
 
+.result-msg, .question{
+  color: var(--dark);
+  padding: 1rem 0 0.5rem;
+  font-family: var(--body-font);
+}
 
-
+.next-button{
+  padding: 0.8rem;
+  display: flex;
+  margin-left: auto;
+}
 
 
 
