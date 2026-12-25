@@ -1,32 +1,68 @@
-import { useState } from React;
+import { useState } from 'react';
 import { getQuestions } from "../services/quizApi";
 import QuestionCard from "./QuestionCard";
+import ErrorPage from "./ErrorPage";
+import Result from "./Result";
 
-export default function Quiz(){
+export default function Quiz({setActivePage}){
     const [questions, setQuestions] = useState([]);
     const [questionIndex, setQuestionIndex] = useState(0);
-    const [error, setError] = useState(false);
+    const [hasError, setHasError] = useState(false);
+
+    const [selectedAnswer, setSelectedAnswer] = useState(null);
+    const [isCorrect, setIsCorrect] = useState(null);
     
+    const [correctlyAnswered, setCorrectlyAnswered] = useState([]);
+    const [wronglyAnswered, setWronglyAnswered] = useState([]);
+
     async function startQuiz() {
         try {
-            setError(false);
+            setHasError(false);
             const fetchedQuestions = await getQuestions();
             setQuestions(fetchedQuestions);
             setQuestionIndex(0);
+            setSelectedAnswer(null);
+            setIsCorrect(null);
+            setCorrectlyAnswered([]);
+            setWronglyAnswered([]);
         }
         catch(err){
-            setError(true);
+            setHasError(true);
         }
     }
 
-    return(
 
-        <QuestionCard question={question} choices={choices} question_number={question_number}/>
 
-    );
+
+    if (hasError === true) {
+        return(
+            <ErrorPage/>
+        );
+    }
+
+    if (questions.length === 0){
+        return(
+            <button onClick={startQuiz}>Start Quiz</button> 
+        ); //gonna move all this later
+    }
 
     const currentQuestion = questions[questionIndex];
-}
+    return(
+    <>
 
+    {isCorrect === null &&
+    <>
+        <QuestionCard question={currentQuestion.question_statement} options={currentQuestion.options} questionIndex={questionIndex} correctAnswer={currentQuestion["answer"]} selectedAnswer={selectedAnswer} setSelectedAnswer={setSelectedAnswer}/>    
+        <button className="reg-buttons next-button" onClick={ () => setIsCorrect(selectedAnswer===currentQuestion.answer)} >Submit ➜ </button>
+    </>}
 
+    {isCorrect!== null &&
     
+    <>
+        <Result isCorrect={isCorrect} question_statement={currentQuestion.question_statement} correctAnswer={currentQuestion.answer}/>
+    </>
+    }
+    </>
+);
+
+}

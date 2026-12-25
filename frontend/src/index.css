@@ -93,7 +93,6 @@ section {
 
 
 
-
 /* --------------------- Navbar -------------------- */
 
 nav{
@@ -216,14 +215,14 @@ nav{
   max-width: 60%;
 }
 
-.choices{
+.options{
   width: 90%;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
 
-.choices button{
+.options button{
   padding: 1.15rem;
 }
 

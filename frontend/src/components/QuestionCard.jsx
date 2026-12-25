@@ -1,6 +1,6 @@
 import placeholderImg from '../assets/images/placeholder.jfif'
 
-export default function QuestionCard( {question, choices, question_number} ){
+export default function QuestionCard( {question, options, questionIndex, selectedAnswer, setSelectedAnswer} ){
     return(
         
         <section className="question-card">
@@ -12,9 +12,9 @@ export default function QuestionCard( {question, choices, question_number} ){
 
             </div>
 
-            <div className="choices">
+            <div className="options">
                 
-                {choices.map((choice, index) => (<button className='reg-buttons' key={index}>{choice}</button>))}
+                {options.map((option, index) => (<button className={selectedAnswer === option?"reg-buttons selected" : "reg-buttons"} key={index} onClick={() => setSelectedAnswer(option)}>{option}</button>))}
 
             </div>
 
