@@ -31,6 +31,12 @@ export default function Quiz({setActivePage}){
         }
     }
 
+    function nextQuestion(){
+        setSelectedAnswer(null);
+        setIsCorrect(null);
+        setQuestionIndex(questionIndex+1);
+    }
+
 
 
 
@@ -59,7 +65,7 @@ export default function Quiz({setActivePage}){
     {isCorrect!== null &&
     
     <>
-        <Result isCorrect={isCorrect} question_statement={currentQuestion.question_statement} correctAnswer={currentQuestion.answer}/>
+        <Result isCorrect={isCorrect} question_statement={currentQuestion.question_statement} correctAnswer={currentQuestion.answer} nextQuestion={nextQuestion}/>
     </>
     }
     </>

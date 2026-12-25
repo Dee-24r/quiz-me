@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
 
 :root {
   --main: #D3AB9E;
@@ -19,6 +19,7 @@
 
   --heading-font: "Alfa Slab One", serif;
   --body-font: "Roboto", sans-serif;
+  --bold-font: "Space Mono", monospace;
 }
 
 
@@ -88,8 +89,6 @@ section {
   transition: transform 0.2s;
   cursor: pointer;
 }
-
-
 
 
 
@@ -191,7 +190,7 @@ nav{
   min-width: 90vw;
   max-width: 90vw;
   margin: 0 auto;
-  padding: 1rem 1vw 3rem;
+  padding: 1rem 1vw 2rem;
   display: flex;
   flex-direction: row;
   gap: 3rem;
@@ -201,7 +200,8 @@ nav{
   display: flex;
   justify-content: end;
   width: 200px;
-  height: auto;
+  /* height: auto; */
+  height: 100px;
 }
 
 .question-text, question-img{
@@ -215,6 +215,12 @@ nav{
   max-width: 60%;
 }
 
+.question-number{
+  font-family: var(--bold-font);
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
 .options{
   width: 90%;
   display: grid;
@@ -223,7 +229,12 @@ nav{
 }
 
 .options button{
-  padding: 1.15rem;
+  padding: 1.1rem;
+}
+
+.selected{
+  background-color: var(--main);
+  /* transform: ; */
 }
 
 

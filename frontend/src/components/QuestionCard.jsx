@@ -6,8 +6,10 @@ export default function QuestionCard( {question, options, questionIndex, selecte
         <section className="question-card">
 
             <div className="question-content">
-
-                <h2 className="question-text">{question}</h2>
+                <div>
+                    <p className='question-number'>QUESTION {questionIndex+1}</p>
+                    <h2 className="question-text">{question}</h2>
+                </div>
                 <img src= {placeholderImg} alt="placeholder" className="question-img" />
 
             </div>
@@ -21,5 +23,3 @@ export default function QuestionCard( {question, options, questionIndex, selecte
         </section>
     );
 }
-
-// Okay, so we're gonna make choirces to be a shuffled list of the answers..!
