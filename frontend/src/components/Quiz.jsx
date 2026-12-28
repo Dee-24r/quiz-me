@@ -37,6 +37,19 @@ export default function Quiz({setActivePage}){
         setQuestionIndex(questionIndex+1);
     }
 
+    function updateResults(){
+
+        const result = selectedAnswer===currentQuestion.answer;
+        setIsCorrect(result);
+
+        if (result){
+            correctlyAnswered = ([...correctlyAnswered, currentQuestion]);
+        }
+        else{
+            wronglyAnswered = ([...wronglyAnswered, currentQuestion]);
+        }
+    }
+
 
 
 
@@ -59,7 +72,7 @@ export default function Quiz({setActivePage}){
     {isCorrect === null &&
     <>
         <QuestionCard question={currentQuestion.question_statement} options={currentQuestion.options} questionIndex={questionIndex} correctAnswer={currentQuestion["answer"]} selectedAnswer={selectedAnswer} setSelectedAnswer={setSelectedAnswer}/>    
-        <button className="reg-buttons next-button" onClick={ () => setIsCorrect(selectedAnswer===currentQuestion.answer)} >Submit ➜ </button>
+        <button className="reg-buttons next-button" onClick={updateResults} disabled={selectedAnswer===null} >Submit ➜ </button>
     </>}
 
     {isCorrect!== null &&

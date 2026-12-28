@@ -10,7 +10,7 @@ export default function QuestionCard( {question, options, questionIndex, selecte
                     <p className='question-number'>QUESTION {questionIndex+1}</p>
                     <h2 className="question-text">{question}</h2>
                 </div>
-                <img src= {placeholderImg} alt="placeholder" className="question-img" />
+                {/* <img src= {placeholderImg} alt="placeholder" className="question-img" /> */}
 
             </div>
 
