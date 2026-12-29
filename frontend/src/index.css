@@ -188,8 +188,15 @@ nav{
 .config-prompt{
   color: var(--secondary);
   padding-bottom: 0.7rem;
+  text-align: center;
 }
 
+.start-quiz-btn{
+  width: 70%;
+  padding: 1rem 0;
+}
+
+/* ----------------------- Category selector --------------------- */
 .category-selector{
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -434,11 +441,6 @@ nav{
   background-color: var(--main);
 }
 
-.next-button:disabled{
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
 
 /* -------------------------------- Single Question Results ------------------------------------ */
 
@@ -460,10 +462,13 @@ nav{
   padding: 0.8rem;
   display: flex;
   margin-left: auto;
+  margin-right: 4rem;
 }
 
-
-
+.next-button:disabled{
+  opacity: 0.7;
+  cursor: not-allowed;
+}
 
 
 

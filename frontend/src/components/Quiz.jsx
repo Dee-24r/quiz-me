@@ -3,6 +3,7 @@ import { getQuestions } from "../services/quizApi";
 import QuestionCard from "./QuestionCard";
 import ErrorPage from "./ErrorPage";
 import Result from "./Result";
+import QuizConfig from './QuizConfig';
 
 export default function Quiz({setActivePage}){
     const [questions, setQuestions] = useState([]);

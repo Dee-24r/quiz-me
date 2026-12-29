@@ -11,7 +11,7 @@ let isCorrect = false
 export default function Practice(){
     return(
         <>
-            {/* <QuizConfig/> */}
+            <QuizConfig game_mode={"Practice"}/>
             <Quiz/>
         </>
     );

@@ -14,18 +14,16 @@ export default function App(){
   return (
     <>
       <Navbar setActivePage={setActivePage}/>
-
-      <QuizConfig/>
       
       {activePage === "Home" && <Home setActivePage={setActivePage}/>}
 
-      {activePage === "Practice" && <Practice setActivePage={setActivePage} /> }
+      {activePage === "Practice" && <Practice/> }
 
-      {activePage === "Jeopardy" && <Jeopardy setActivePage={setActivePage} /> }
+      {activePage === "Jeopardy" && <Jeopardy/> }
 
-      {activePage === "Timed" && <Timed setActivePage={setActivePage} /> }
+      {activePage === "Timed" && <Timed/> }
 
-      {activePage === "Endless" && <Endless setActivePage={setActivePage} />}
+      {activePage === "Endless" && <Endless/>}
 
       <Footer/>
 

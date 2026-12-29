@@ -3,6 +3,7 @@ import CategorySelector from './CategorySelector';
 import AmountStepper from './AmountStepper';
 
 export default function QuizConfig({game_mode}){
+    // disable start quiz button and add conditional rednering and logic
     return(
         <>
         <CategorySelector/>
@@ -10,7 +11,7 @@ export default function QuizConfig({game_mode}){
             <AmountStepper/>
             <DifficultySelector/>
         </div>
-        <button>Start Quiz ➜ </button>
+        <button className='reg-buttons start-quiz-btn'>Start Quiz ➜ </button>
         </>
     );
 }
