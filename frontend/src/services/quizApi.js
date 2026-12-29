@@ -1,5 +1,7 @@
+const API_URL = import.meta.env.VITE_API_URL;
+
 export async function getQuestions() {
-    const response = await fetch("http://127.0.0.1:8000/questions");
+    const response = await fetch(`${API_URL}/questions`);
 
     if(!response.ok){
         throw new Error("Couldn't load questions");
