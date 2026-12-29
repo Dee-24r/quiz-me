@@ -15,18 +15,23 @@ const categoricalGroups = [
     {name: "World & Society", image: worldSocietyImg, subcategories: ["Geography", "History", "Politics", "Mythology"]},
     {name: "Sports & Lifestyle", image: sportLifestyleImg, subcategories: ["Sports", "Vehicles", "Celebrities"]},
     {name: "General & Culture", image: generalCultureImg, subcategories: ["General Knowledge", "Art"]},
-    {name: "Anything", image: randomImg}
+    {name: "Mix", image: randomImg, subcategories: []}
 ];
 
 export default function CategorySelector(){
     const [selectedCateg, setSelectedCateg] = useState(null);
+    const [selectedSubCateg, setSelectedSubCateg] = useState(null);
 
+    const currentGroup = categoricalGroups.find((group) => group.name === selectedCateg);
     return(
         <section>
             <h2 className="config-prompt">Select a Category</h2>
             <div className="category-selector">
                 {categoricalGroups.map( (group) => <CategoryCard name={group.name} image={group.image} selectedCateg={selectedCateg} setSelectedCateg={setSelectedCateg} /> )}
             </div>
+            <section className="subcategories-display">
+                {currentGroup && currentGroup.subcategories.map( (subcateg) => (<button className={selectedSubCateg===subcateg? "reg-buttons selected" : "reg-buttons"} onClick={() => setSelectedSubCateg(subcateg)}>{subcateg}</button> )) }
+            </section>
         </section>
     );
 

@@ -194,6 +194,8 @@ nav{
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
+  justify-items: center;
+  flex-shrink: 0;
 }
 
 .category-card{
@@ -272,25 +274,48 @@ nav{
   }
 }
 
+.subcategories-display{
+  display: flex;
+  gap: 0.5rem;
+  padding-bottom: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
 
-/* ------------------ amount config */
+.subcategories-display button{
+  width: fit-content;
+  padding: 0.1rem 0.7rem;
+  white-space: nowrap;
+}
+
+.subcategories-display button:not(.selected){
+  background-color: var(--light);
+}
+
+/* ------------------ amount and difficulty config -------------------- */
 
 .amount-stepper{
   padding: 0.4rem;
   border: 2px solid var(--main);
-  /* max-width: 50%; */
   border-radius: 0.4rem;
-  width: fit-content;
+  width: 90%;
+  display: flex;
 }
 
-.amount-btns, .amount-stepper input{
+.amount-stepper button, .amount-stepper input{
   border-style: none;
   background-color: var(--light);
   padding: 0.2rem;
+  text-align: center;
+  font-weight: 600;
 }
 
 .amount-btn-minus{
-  padding-right: 1.9rem;
+  margin-right: auto;
+}
+
+.amount-btn-plus{
+  margin-left: auto;
 }
 
 .amount-difficulty{
@@ -302,15 +327,21 @@ nav{
   flex: 1;
 }
 
+/* .difficulty-selector{
+  justify-content: center;
+} */
+
 .difficulty-slider{
+  display: block;
   accent-color: var(--main);
   -webkit-appearance: none;
   appearance: none;
   border-radius: 900px;
   background-color: white;
-  width: 100%;
+  width: 90%;
   height: 2rem;
   cursor: pointer;
+  margin-inline: auto;
 }
 
 .difficulty-slider::-webkit-slider-thumb{
@@ -319,11 +350,31 @@ nav{
   height: 2rem;
   width: 2rem;
   border-radius: 1rem;
+  transition: transform 2s ease;
+}
+
+.difficulty-slider::-moz-range-thumb {
+    background-color: var(--main);
+    height: 2rem;
+    width: 2rem;
+    border-radius: 50%;
+    border: none;
 }
 
 .difficulty-labels{
+  width: 80%;
   display: flex;
-  gap: 2.3rem;
+  justify-content: space-between;
+  margin-inline: auto;
+}
+
+.difficulty-label{
+  font-weight: 700;
+}
+
+.active-difficulty{
+  color: var(--main);
+  transition: 0.1s ease;
 }
 
 /*------------------------------------- question display -----------------------------*/
@@ -381,7 +432,6 @@ nav{
 
 .selected{
   background-color: var(--main);
-  /* transform: ; */
 }
 
 .next-button:disabled{

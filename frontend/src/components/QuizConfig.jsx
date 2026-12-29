@@ -1,4 +1,4 @@
-import DifficultySlider from './DifficultySlider';
+import DifficultySelector from './DifficultySelector';
 import CategorySelector from './CategorySelector';
 import AmountStepper from './AmountStepper';
 
@@ -8,8 +8,9 @@ export default function QuizConfig({game_mode}){
         <CategorySelector/>
         <div className='amount-difficulty'>
             <AmountStepper/>
-            <DifficultySlider/>
+            <DifficultySelector/>
         </div>
+        <button>Start Quiz ➜ </button>
         </>
     );
 }

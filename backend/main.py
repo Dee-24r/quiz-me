@@ -8,7 +8,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
 @app.get("/questions")
 def get_questions():
     game_config = {
-        "category": {"id": 9},
+        "category": {"id": 22},
         "difficulty": {"name_id": "medium"},
         "type": {"name_id": "multiple"},
         "amount": 5
