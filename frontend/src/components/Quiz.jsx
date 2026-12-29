@@ -43,10 +43,11 @@ export default function Quiz({setActivePage}){
         setIsCorrect(result);
 
         if (result){
-            correctlyAnswered = ([...correctlyAnswered, currentQuestion]);
+            setCorrectlyAnswered((prev) => [...prev, currentQuestion]);
+
         }
         else{
-            wronglyAnswered = ([...wronglyAnswered, currentQuestion]);
+            setWronglyAnswered((prev) => [...prev, currentQuestion]);
         }
     }
 
