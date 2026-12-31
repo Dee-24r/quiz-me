@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-export default function DifficultySelector(){
+export default function DifficultySelector({difficultyIndex, setDifficultIndex}){
 
     const difficulties = ["easy", "medium", "hard"];
-    const [difficultyIndex, setDifficultIndex] = useState(1);
+    // const [difficultyIndex, setDifficultIndex] = useState(1);
 
     return(
         <section className="difficulty-selector">
